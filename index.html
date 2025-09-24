@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthBot AI - Multilingual Healthcare Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Language Selection Modal -->
+    <div id="languageModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Language / भाषा चुनें</h3>
+                <button class="modal-close" onclick="closeLanguageModal()">&times;</button>
+            </div>
+            <div class="language-grid">
+                <div class="language-option" onclick="changeLanguage('en')">
+                    <span class="flag">🇬🇧</span>
+                    <div class="language-names">
+                        <span class="lang-english">English</span>
+                        <span class="lang-native">English</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('hi')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Hindi</span>
+                        <span class="lang-native">हिंदी</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('ta')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Tamil</span>
+                        <span class="lang-native">தமிழ்</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('te')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Telugu</span>
+                        <span class="lang-native">తెలుగు</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('bn')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Bengali</span>
+                        <span class="lang-native">বাংলা</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('mr')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Marathi</span>
+                        <span class="lang-native">मराठी</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('gu')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Gujarati</span>
+                        <span class="lang-native">ગુજરાતી</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('pa')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Punjabi</span>
+                        <span class="lang-native">ਪੰਜਾਬੀ</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('kn')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Kannada</span>
+                        <span class="lang-native">ಕನ್ನಡ</span>
+                    </div>
+                </div>
+                <div class="language-option" onclick="changeLanguage('ml')">
+                    <span class="flag">🇮🇳</span>
+                    <div class="language-names">
+                        <span class="lang-english">Malayalam</span>
+                        <span class="lang-native">മലയാളം</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="bot-avatar">
+                        <span class="avatar-icon">🤖</span>
+                    </div>
+                    <div class="header-info">
+                        <h1 class="app-title" data-translate="appTitle">HealthBot AI</h1>
+                        <div class="status-indicators">
+                            <span class="status online" data-translate="online">Online</span>
+                            <span class="status connected" data-translate="connected">Connected to Government Database</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="language-btn" onclick="openLanguageModal()">
+                        <span class="current-language-flag">🇬🇧</span>
+                        <span class="language-dropdown-icon">▼</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-container">
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome message will be added here by JavaScript -->
+            </div>
+            
+            <!-- Typing Indicator -->
+            <div class="typing-indicator hidden" id="typingIndicator">
+                <div class="typing-avatar">
+                    <span class="avatar-icon">🤖</span>
+                </div>
+                <div class="typing-message">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-action-btn" onclick="sendQuickAction('symptom')" data-translate="symptomChecker">
+                <span class="action-icon">🩺</span>
+                <span class="action-text">Symptom Checker</span>
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickAction('vaccination')" data-translate="vaccinationSchedule">
+                <span class="action-icon">💉</span>
+                <span class="action-text">Vaccination Schedule</span>
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickAction('preventive')" data-translate="preventiveCare">
+                <span class="action-icon">🛡️</span>
+                <span class="action-text">Preventive Care Tips</span>
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickAction('emergency')" data-translate="emergencyContacts">
+                <span class="action-icon">🚨</span>
+                <span class="action-text">Emergency Contacts</span>
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickAction('alerts')" data-translate="healthAlerts">
+                <span class="action-icon">📢</span>
+                <span class="action-text">Health Alerts</span>
+            </button>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    class="message-input" 
+                    data-translate-placeholder="typePlaceholder"
+                    placeholder="Type your health question..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-btn" onclick="sendMessage()" data-translate="send">
+                    <span class="send-icon">➤</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Alert Notification -->
+    <div class="health-alert hidden" id="healthAlert">
+        <div class="alert-content">
+            <span class="alert-icon">⚠️</span>
+            <div class="alert-text" id="alertText"></div>
+            <button class="alert-close" onclick="closeAlert()">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
